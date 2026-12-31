@@ -36,7 +36,7 @@ test('the static English About page exposes biography, real links, and canonical
   await expect(additionalLinks).toHaveCount(1);
   await expect(additionalLinks.nth(0)).toHaveAttribute(
     'href',
-    'https://github.com/luozhe73/luozhe.com',
+    'https://github.com/luozhe73/luozhe-studio',
   );
 
   await expect(page.locator('.about-footer-links a')).toHaveCount(2);

@@ -11,7 +11,7 @@ Luo Zhe uses the handle luozhe73 on GitHub and rneg2XsMsl23074 on X. The persona
 ## Studio
 
 - [Luozhe Studio](https://luozhe73.cv/): The interactive 3D workspace.
-- [Luozhe Studio source](https://github.com/luozhe73/luozhe.com): Source code and project documentation.
+- [Luozhe Studio source](https://github.com/luozhe73/luozhe-studio): Source code and project documentation.
 
 ## Public profiles
 

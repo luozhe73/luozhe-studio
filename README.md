@@ -3,7 +3,7 @@
 **English** · [简体中文](README.zh-CN.md)
 
 [![luozhe73.cv](https://img.shields.io/badge/luozhe73.cv-244b62)](https://luozhe73.cv/)
-[![CI](https://github.com/luozhe73/luozhe.com/actions/workflows/ci.yml/badge.svg?event=push)](https://github.com/luozhe73/luozhe.com/actions/workflows/ci.yml)
+[![CI](https://github.com/luozhe73/luozhe-studio/actions/workflows/ci.yml/badge.svg?event=push)](https://github.com/luozhe73/luozhe-studio/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/MIT-3b5b4c)](LICENSE)
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-3b5b4c?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-333f55?logo=threedotjs&logoColor=white)](https://threejs.org/)
@@ -66,7 +66,7 @@ This repository builds the website from reviewed exports. The art workspace hold
 
 ## Contribute
 
-Read the [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) before opening a pull request. Use [GitHub Issues](https://github.com/luozhe73/luozhe.com/issues/new/choose) to report a bug or propose a change. [AGENTS.md](AGENTS.md) documents repository conventions.
+Read the [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) before opening a pull request. Use [GitHub Issues](https://github.com/luozhe73/luozhe-studio/issues/new/choose) to report a bug or propose a change. [AGENTS.md](AGENTS.md) documents repository conventions.
 
 ## License and media
 

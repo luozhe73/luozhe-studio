@@ -93,7 +93,7 @@ export const aboutPage = {
       num: '03',
       title: 'Luozhe Studio',
       note: 'Open-source 3D studio in React & Three.js',
-      domain: 'github.com/luozhe73/luozhe.com',
+      domain: 'github.com/luozhe73/luozhe-studio',
       href: publicProfiles.github,
     },
   ] satisfies readonly AboutIndexLink[],

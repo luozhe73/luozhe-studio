@@ -2,7 +2,7 @@ export const profile = { name: 'Luo Zhe', role: '软件工程师' } as const;
 export const publicProfiles = {
   githubProfile: 'https://github.com/luozhe73',
   x: 'https://x.com/rneg2XsMsl23074',
-  github: 'https://github.com/luozhe73/luozhe.com',
+  github: 'https://github.com/luozhe73/luozhe-studio',
 } as const;
 
 export function getWorkYears(today = new Date()) {

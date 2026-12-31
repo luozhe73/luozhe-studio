@@ -4,7 +4,7 @@
 
 ## Report a bug or suggest a change
 
-Search [existing issues](https://github.com/luozhe73/luozhe.com/issues) first, then use the [issue forms](https://github.com/luozhe73/luozhe.com/issues/new/choose). English and Simplified Chinese are both welcome.
+Search [existing issues](https://github.com/luozhe73/luozhe-studio/issues) first, then use the [issue forms](https://github.com/luozhe73/luozhe-studio/issues/new/choose). English and Simplified Chinese are both welcome.
 
 For bugs, include the page or view, reproduction steps, expected vs. actual behavior, browser/OS, and a screenshot with viewport size for visual issues. For larger changes to the studio or its controls, discuss the design in an issue before opening a pull request.
 
