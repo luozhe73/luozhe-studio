@@ -41,7 +41,7 @@ export interface Environment {
 }
 
 export const initialEnvironment: Environment = {
-  locale: 'en',
+  locale: 'zh',
   roomLook: 'cinematic',
   timeOfDay: 'night',
   night: true,
