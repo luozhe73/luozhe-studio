@@ -1,6 +1,6 @@
 # Luozhe Studio
 
-> Luo Zhe is a full-stack engineer building with AI — a senior software engineer with over a decade of experience in the tech industry, exploring how AI fits into building apps, making videos, and designing games.
+> Luo Zhe is a full-stack engineer building with AI — a senior software engineer with years of experience, building apps with AI in personal projects.
 
 Luo Zhe uses the handle luozhe73 on GitHub and rneg2XsMsl23074 on X. The personal site is Luozhe Studio, an interactive 3D studio built with React and Three.js. Visitors can look around the room, change the skyline and weather, or open the in-room computer to browse the profile, play music, and try Orbital Patrol.
 

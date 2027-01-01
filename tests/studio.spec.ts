@@ -1124,9 +1124,11 @@ test('physical monitor keeps its aspect ratio and owns input while in use @webgl
   await page.keyboard.press('Enter');
   await expect(lock).toBeHidden();
   await page.getByRole('button', { name: 'About', exact: true }).click();
-  const profileHeading = page.getByRole('heading', { name: /Taste Is All\s*You Need/ });
+  const profileHeading = page.getByRole('heading', { name: /Sleep Is All\s*You Need/ });
   await expect(profileHeading).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Beihang University' })).toBeInViewport();
+  await expect(
+    page.getByRole('heading', { name: 'Harbin Institute of Technology (Weihai)' }),
+  ).toBeInViewport();
   const panel = page.getByRole('region', { name: 'About window' });
   const beforeResize = (await panel.boundingBox())!;
   await page.mouse.move(
@@ -1789,7 +1791,7 @@ test('the loader advances before the room arrives and completes after it is read
     await expect(meter).toBeAttached();
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
     await expect(page.getByRole('region', { name: 'LUOZHE' })).toHaveAttribute('lang', 'en');
-    await expect(page.getByText('Taste Is All You Need', { exact: true })).toBeVisible();
+    await expect(page.getByText('Sleep Is All You Need', { exact: true })).toBeVisible();
     await waitForProgress(0.25, 1250);
     const indicator = await meter.evaluate((node: HTMLProgressElement) => {
       const cursor = node.parentElement!.querySelector('.phosphor-cursor')!;
@@ -1833,7 +1835,7 @@ test('the loader advances before the room arrives and completes after it is read
   }
 });
 
-test('mobile without WebGL2 falls back to the public profile and computes experience from July 2014', async ({
+test('mobile without WebGL2 falls back to the public profile and computes experience from July 2017', async ({
   page,
 }) => {
   const studioRequests: string[] = [];
@@ -1858,9 +1860,11 @@ test('mobile without WebGL2 falls back to the public profile and computes experi
   await page.goto('/');
   await expect(page.locator('.mobile-home')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { name: /Taste Is All\s*You Need/ })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Beihang University' })).toBeVisible();
-  await expect(page.getByText('12 years', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Sleep Is All\s*You Need/ })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Harbin Institute of Technology (Weihai)' }),
+  ).toBeVisible();
+  await expect(page.getByText('9 years', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
   await expect(page.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
     'href',
@@ -1869,7 +1873,7 @@ test('mobile without WebGL2 falls back to the public profile and computes experi
   await expect(page.locator('.desktop, .studio-canvas, .fps-meter')).toHaveCount(0);
   await page.clock.setFixedTime(new Date('2027-07-02T12:00:00Z'));
   await page.reload();
-  await expect(page.getByText('13 years', { exact: true })).toBeVisible();
+  await expect(page.getByText('10 years', { exact: true })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-studio-graphics-probed', 'true');
   await page.setViewportSize({ width: 1100, height: 780 });
   await expect(page.locator('.mobile-home')).toBeVisible();
@@ -2013,7 +2017,7 @@ test('the music collection shares playback state and the computer keeps portrait
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
   await page.getByRole('button', { name: '关于', exact: true }).click();
   await expect(page.locator('.os-window-settings')).toHaveCount(0);
-  await expect(page.getByText('北京航空航天大学', { exact: true })).toBeVisible();
+  await expect(page.getByText('哈尔滨工业大学（威海）', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: '系统菜单' }).click();
   await page.getByRole('menuitem', { name: '锁定屏幕' }).click();
   await expect(page.getByRole('button', { name: '解锁' })).toBeVisible();

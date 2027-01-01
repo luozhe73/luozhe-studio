@@ -111,7 +111,7 @@ test('mobile falls back to the 2D profile when WebGL2 is unavailable without loa
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('.mobile-home')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Taste Is All\s*You Need/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Sleep Is All\s*You Need/ })).toBeVisible();
   await expect(page.locator('.desktop, .studio-canvas, .screen-anchor')).toHaveCount(0);
   expect(desktopRequests).toEqual([]);
 });
@@ -313,7 +313,7 @@ test('clicking the computer on mobile opens MobileProfileOverlay, pauses 3D rend
   const overlay = page.locator('[data-mobile-profile-overlay]');
   await expect(overlay).toBeVisible();
   await expect(overlay).toHaveAttribute('role', 'dialog');
-  await expect(overlay.getByRole('heading', { name: /Taste Is All\s*You Need/ })).toBeVisible();
+  await expect(overlay.getByRole('heading', { name: /Sleep Is All\s*You Need/ })).toBeVisible();
 
   // No on-screen Back button or FPS meter: the profile header is completely clean.
   await expect(page.getByRole('button', { name: /Back to Studio|返回工作室/ })).toHaveCount(0);
@@ -610,7 +610,7 @@ test('webglcontextlost on mobile falls back gracefully to the 2D profile @webgl'
   expect(defaultPrevented).toBe(true);
 
   await expect(page.locator('.mobile-home')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Taste Is All\s*You Need/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Sleep Is All\s*You Need/ })).toBeVisible();
   await expect(page.locator('.studio-canvas')).toHaveCount(0);
   expect(desktopRequests).toEqual([]);
 });

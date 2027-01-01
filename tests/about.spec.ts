@@ -2,16 +2,17 @@ import { expect, test } from '@playwright/test';
 
 test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 844 } });
 
-test('the static English About page exposes biography, real links, and canonical metadata', async ({
+test('the static About page defaults to Chinese with biography, real links, and canonical metadata', async ({
   page,
   request,
 }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'About Luo Zhe' }).click();
   await expect(page.getByRole('heading', { name: 'Luo Zhe', level: 1 })).toBeVisible();
-  await expect(page.getByText('Full-stack engineer building with AI')).toBeVisible();
-  await expect(page.getByText('Streaming video', { exact: true })).toBeVisible();
-  await expect(page.getByText('Computer Science', { exact: true })).toBeVisible();
+  await expect(page.getByText('用 AI 做产品的全栈工程师', { exact: true })).toBeVisible();
+  await expect(page.getByText('哈尔滨工业大学（威海）', { exact: true })).toBeVisible();
+  await expect(page.getByText('高级开发工程师', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'EN', exact: true })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://luozhe73.cv/about',
@@ -24,7 +25,7 @@ test('the static English About page exposes biography, real links, and canonical
     'https://x.com/rneg2XsMsl23074',
   ]);
 
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
   await expect(page.locator('link[hreflang]')).toHaveCount(0);
 
   const flagshipLinks = page.locator('.about-flagship');
@@ -41,7 +42,7 @@ test('the static English About page exposes biography, real links, and canonical
 
   await expect(page.locator('.about-footer-links a')).toHaveCount(2);
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Explore studio' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: '进入工作室' })).toHaveAttribute('href', '/');
 
   expect(await page.locator('html').evaluate((html) => html.scrollWidth === html.clientWidth)).toBe(
     true,

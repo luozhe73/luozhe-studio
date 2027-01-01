@@ -60,7 +60,7 @@ export function writtenLeaf() {
     ctx.fillText('⛵', 117, 507);
     ctx.font = '600 53px Caveat, cursive';
     ctx.fillStyle = '#2b332d';
-    ctx.fillText('Taste Is All You Need', 177, 390);
+    ctx.fillText('Sleep Is All You Need', 177, 390);
     ctx.fillText('Shipping apps, videos', 177, 507);
     ctx.fillText('and games with AI', 177, 564);
     ctx.fillStyle = '#863f32';

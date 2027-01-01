@@ -65,13 +65,13 @@ export function renderAboutPages(
           '@id': `${siteOrigin}/about#luo-zhe`,
           name: profile.name,
           alternateName: ['luozhe73', 'rneg2XsMsl23074'],
-          jobTitle: 'Senior Software Engineer',
+          jobTitle: 'Senior Developer',
           description: page.description,
           url: canonical,
           mainEntityOfPage: canonical,
           alumniOf: {
             '@type': 'CollegeOrUniversity',
-            name: 'Beihang University',
+            name: 'Harbin Institute of Technology (Weihai)',
           },
           knowsAbout: [
             'Full-Stack Engineering',
@@ -122,7 +122,7 @@ export function renderAboutPages(
 
       return {
         html: html.replace('<!-- about content -->', () =>
-          renderToStaticMarkup(createElement(AboutPage)),
+          renderToStaticMarkup(createElement(AboutPage, { initialLocale: 'zh' })),
         ),
         tags: tags.map((tag) => ({ ...tag, injectTo: 'head' })),
       };

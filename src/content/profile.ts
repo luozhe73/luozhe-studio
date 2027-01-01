@@ -13,37 +13,37 @@ export function getWorkYears(today = new Date()) {
 
 export const biography = {
   hometown: '贵州铜仁',
-  school: { years: '2010–2014', name: '北京航空航天大学', role: '求学并毕业' },
+  school: { years: '2013–2017', name: '哈尔滨工业大学（威海）', role: '求学并毕业' },
   first: {
-    started: { year: 2014, month: 7 },
-    years: '2014–2021',
-    name: '流媒体视频公司',
-    role: '离职前任技术经理',
+    started: { year: 2017, month: 7 },
+    years: '2017–2020',
+    name: '开发工程师',
+    role: '开发工程师',
   },
-  second: { years: '2021–至今', name: '短视频公司', role: '高级软件工程师' },
+  second: { years: '2020–至今', name: '房地产独角兽公司', role: '高级开发工程师' },
 } as const;
 
 export const careerEditions = [
   {
     id: 'first',
     volume: '01',
-    title: 'STREAMING VIDEO',
+    title: 'ENGINEERING',
     ink: '#153645',
     accent: '#8cb7c2',
     jacket: '#234d69',
     years: [biography.first.years, biography.first.years],
-    name: ['Streaming video company', biography.first.name],
-    role: ['Technology Manager at departure', biography.first.role],
+    name: ['Software engineer', biography.first.name],
+    role: ['Developer', biography.first.role],
   },
   {
     id: 'second',
     volume: '02',
-    title: 'SHORT-FORM VIDEO',
+    title: 'REAL ESTATE',
     ink: '#382b45',
     accent: '#b6a1c5',
     jacket: '#2d4167',
-    years: ['2021–Present', biography.second.years],
-    name: ['Short-form video company', biography.second.name],
-    role: ['Senior Software Engineer', biography.second.role],
+    years: ['2020–Present', biography.second.years],
+    name: ['Real estate unicorn company', biography.second.name],
+    role: ['Senior Developer', biography.second.role],
   },
 ] as const;

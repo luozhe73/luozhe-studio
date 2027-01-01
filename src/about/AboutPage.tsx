@@ -1,28 +1,53 @@
-import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Languages } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import { aboutPage as copy } from '../content/about.ts';
+import { loadSavedLocale, saveLocalePreference, type Locale } from '../app/locale.ts';
+import { aboutPage, aboutPageZh } from '../content/about.ts';
 
 const CURRENT_YEAR = Math.max(2026, new Date().getFullYear());
-const START_YEAR = copy.timelineStartYear;
-const TOTAL_YEARS = CURRENT_YEAR - START_YEAR;
-const ACTIVE_ERA_START = copy.timeline.find((era) => era.active)?.startYear ?? 2021;
-const MAJOR_YEARS = new Set([START_YEAR, 2014, ACTIVE_ERA_START, CURRENT_YEAR]);
-const TIMELINE_YEARS = Array.from({ length: TOTAL_YEARS + 1 }, (_, i) => START_YEAR + i);
 
-const ERA_COLUMNS = copy.timeline
-  .map((era) => `${(era.endYear ?? CURRENT_YEAR) - era.startYear}fr`)
-  .join(' ');
+export default function AboutPage({ initialLocale = 'zh' }: { initialLocale?: Locale }) {
+  const [locale, setLocale] = useState<Locale>(initialLocale);
+  const copy = locale === 'zh' ? aboutPageZh : aboutPage;
 
-const ACTIVE_BEAM_START = `${((ACTIVE_ERA_START - START_YEAR) / TOTAL_YEARS) * 100}%`;
+  const START_YEAR = copy.timelineStartYear;
+  const TOTAL_YEARS = CURRENT_YEAR - START_YEAR;
+  const ACTIVE_ERA_START = copy.timeline.find((era) => era.active)?.startYear ?? 2020;
+  const MAJOR_YEARS = new Set([
+    START_YEAR,
+    ...copy.timeline.map((era) => era.startYear),
+    CURRENT_YEAR,
+  ]);
+  const TIMELINE_YEARS = Array.from({ length: TOTAL_YEARS + 1 }, (_, i) => START_YEAR + i);
+  const ERA_COLUMNS = copy.timeline
+    .map((era) => `${(era.endYear ?? CURRENT_YEAR) - era.startYear}fr`)
+    .join(' ');
+  const ACTIVE_BEAM_START = `${((ACTIVE_ERA_START - START_YEAR) / TOTAL_YEARS) * 100}%`;
 
-function tickTone(year: number) {
-  if (year === CURRENT_YEAR) return 'end';
-  if (year === ACTIVE_ERA_START) return 'active';
-  if (MAJOR_YEARS.has(year)) return 'major';
-  return 'minor';
-}
+  function tickTone(year: number) {
+    if (year === CURRENT_YEAR) return 'end';
+    if (year === ACTIVE_ERA_START) return 'active';
+    if (MAJOR_YEARS.has(year)) return 'major';
+    return 'minor';
+  }
 
-export default function AboutPage() {
+  useEffect(() => {
+    setLocale(loadSavedLocale());
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale === 'zh' ? 'zh-Hans' : 'en';
+    document.title = copy.title;
+  }, [locale, copy.title]);
+
+  function switchLocale() {
+    const next = locale === 'zh' ? 'en' : 'zh';
+    setLocale(next);
+    saveLocalePreference(next);
+  }
+
+  const t = (en: string, zh: string) => (locale === 'zh' ? zh : en);
+
   return (
     <div className="about-page">
       <section className="about-hero-stage" aria-labelledby="about-name">
@@ -33,11 +58,15 @@ export default function AboutPage() {
           <a className="about-wordmark" href="/">
             LUOZHE
           </a>
-          <nav className="about-nav" aria-label="Primary">
-            <a href="/">Home</a>
+          <nav className="about-nav" aria-label={t('Primary', '主导航')}>
+            <a href="/">{t('Home', '主页')}</a>
             <a className="about-nav-active" href={copy.path} aria-current="page">
-              About
+              {t('About', '关于')}
             </a>
+            <button type="button" className="about-nav-language" onClick={switchLocale}>
+              <Languages className="about-nav-language-icon" aria-hidden="true" />
+              {locale === 'zh' ? 'EN' : '中文'}
+            </button>
           </nav>
         </header>
 
@@ -81,7 +110,7 @@ export default function AboutPage() {
                 </span>
                 <p className="about-era-years">{era.years}</p>
                 <h2 className="about-era-name">{era.name}</h2>
-                <p className="about-era-role">{era.role}</p>
+                {era.role && <p className="about-era-role">{era.role}</p>}
               </li>
             ))}
           </ol>
@@ -168,7 +197,7 @@ export default function AboutPage() {
             </a>
             <p className="about-footer-motto">{copy.motto}</p>
           </div>
-          <nav className="about-footer-links" aria-label="Social profiles">
+          <nav className="about-footer-links" aria-label={t('Social profiles', '社交主页')}>
             {copy.footerLinks.map((link) => (
               <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
                 {link.label}

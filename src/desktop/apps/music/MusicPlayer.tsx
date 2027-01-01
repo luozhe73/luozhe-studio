@@ -209,7 +209,7 @@ export function MusicPlayer({
             </div>
           </div>
           <footer className="spectral-player-footer">
-            {t('Taste Is All You Need', '审美，就是一切')}
+            {t('Sleep Is All You Need', '睡眠，就是一切')}
           </footer>
         </>
       ) : (

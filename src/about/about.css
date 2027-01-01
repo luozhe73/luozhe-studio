@@ -1,8 +1,15 @@
+@font-face {
+  font-family: 'Studio Han';
+  src: url('/fonts/studio-han.woff2') format('woff2');
+  font-weight: 250 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   background: #060b0f;
   color: #eef4f7;
-  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  font-family: 'Space Grotesk', 'Studio Han', system-ui, -apple-system, sans-serif;
   scroll-behavior: smooth;
 }
 
@@ -24,6 +31,10 @@ body {
   color: #eef4f7;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+.about-root {
+  display: contents;
 }
 
 .about-page {
@@ -138,6 +149,46 @@ a:focus-visible {
 
 .about-nav a:hover {
   color: #eef4f7;
+}
+
+.about-nav-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-left: 6px;
+  padding: 4px 12px;
+  border: 1px solid #2d4556;
+  border-radius: 999px;
+  background: #c5eaf30d;
+  color: var(--about-ice);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.about-nav-language:hover {
+  border-color: var(--about-ice);
+  background: #c5eaf31f;
+  color: #ffffff;
+}
+
+.about-nav-language-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.about-nav-language:focus-visible {
+  outline: 1px solid var(--about-ice);
+  outline-offset: 4px;
 }
 
 .about-nav .about-nav-active {
@@ -723,8 +774,15 @@ a:focus-visible {
   }
 
   .about-nav {
-    gap: 20px;
+    gap: 18px;
     font-size: 14px;
+  }
+
+  .about-nav-language {
+    min-height: 30px;
+    margin-left: 2px;
+    padding: 4px 10px;
+    font-size: 12px;
   }
 
   .about-nav .about-nav-active::after {

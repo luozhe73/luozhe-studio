@@ -109,7 +109,7 @@ export default function LoadingScreen({
           paintBackdrop={paintTitle}
         />
       )}
-      <p>Taste Is All You Need</p>
+      <p>Sleep Is All You Need</p>
       <div className="phosphor-progress">
         <div className="phosphor-track" ref={track}>
           <progress ref={meter} className="sr-only" max={1} aria-label="Room loading progress" />

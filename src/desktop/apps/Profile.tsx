@@ -19,17 +19,16 @@ export default function Profile({
   const careers = [
     {
       years: t(biography.school.years.replace('–', ' — '), biography.school.years),
-      name: t('Beihang University', biography.school.name),
+      name: t('Harbin Institute of Technology (Weihai)', biography.school.name),
     },
     {
       years: t(biography.first.years.replace('–', ' — '), biography.first.years),
-      name: t('Streaming video', biography.first.name),
-      role: t('Engineering Manager', '技术经理'),
+      name: t('Developer', biography.first.name),
     },
     {
-      years: t('2021 — NOW', biography.second.years),
-      name: t('Short-form video', biography.second.name),
-      role: t('Senior Software Engineer', biography.second.role),
+      years: t('2020 — NOW', biography.second.years),
+      name: t('Real estate unicorn company', biography.second.name),
+      role: t('Senior Developer', biography.second.role),
     },
   ];
   return (
@@ -62,7 +61,7 @@ export default function Profile({
       </header>
       <div className="spectral-introduction">
         <h1>
-          {t('Taste Is All', '审美，')}
+          {t('Sleep Is All', '睡眠，')}
           <br />
           {t('You Need', '就是一切')}
         </h1>
@@ -70,12 +69,9 @@ export default function Profile({
           {t('Full-stack engineer building with AI', '用 AI 做产品的全栈工程师')}
         </p>
         <p className="spectral-statement">
-          {t(
-            'Senior software engineer with over a decade in tech.',
-            '从业十多年的高级软件工程师，',
-          )}
+          {t('Senior software engineer with years of experience.', '从业多年的高级软件工程师，')}
           <br />
-          {t('Exploring AI in apps, videos, and games.', '在个人项目里用 AI 做应用、视频和游戏。')}
+          {t('Building apps with AI in personal projects.', '在个人项目里用 AI 做应用。')}
         </p>
         <a
           className="spectral-follow"
