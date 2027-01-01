@@ -1152,6 +1152,8 @@ button:disabled {
   display: grid;
   place-items: center;
   color: #38282a;
+  font-size: 0;
+  overflow: hidden;
 }
 .traffic:hover .close::after {
   content: '×';
