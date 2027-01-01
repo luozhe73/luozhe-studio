@@ -1156,11 +1156,11 @@ button:disabled {
   overflow: hidden;
 }
 .traffic:hover .close::after {
-  content: '×';
+  content: 'x';
   font: 11px/1 system-ui;
 }
 .traffic:hover .minimize::after {
-  content: '−';
+  content: '-';
   font: 11px/1 system-ui;
 }
 .traffic:hover .zoom::after {
