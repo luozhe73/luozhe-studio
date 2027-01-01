@@ -1277,7 +1277,6 @@ button:disabled {
   border-radius: 50%;
   background: #2473bb;
   box-shadow: 0 1px 4px #10203344;
-  transform: translate(-50%, -50%);
 }
 .ui-slider-thumb input[type='range'] {
   position: absolute;
